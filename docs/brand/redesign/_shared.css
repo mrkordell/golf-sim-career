@@ -1,0 +1,18 @@
+/* Fairway & Co. — Redesign shared tokens. Copy of the :root block embedded
+   into each mockup so every file is self-contained. Kept here for reference. */
+:root {
+  /* Green */
+  --fw-green-900:#0E2A24; --fw-green-800:#13382F; --fw-green-700:#1B4A3E;
+  --fw-green-600:#2C6B59; --fw-green-500:#4A8A77; --fw-green-100:#E4EEE9; --fw-green-50:#F1F6F3;
+  /* Flag */
+  --fw-flag-600:#B1271F; --fw-flag-500:#D13A2F; --fw-flag-100:#FBE6E3;
+  /* Linen / Ink */
+  --fw-linen-50:#FAF7F1; --fw-linen-100:#F3EEE4; --fw-linen-200:#E8E1D2;
+  --fw-ink-900:#0B0B0A; --fw-ink-800:#1C1C1A; --fw-ink-600:#4A4A46;
+  --fw-ink-500:#6E6E68; --fw-ink-400:#9A9A94; --fw-ink-200:#CFCFC8;
+  /* Gold */
+  --fw-gold-600:#A8873B; --fw-gold-400:#D4B168; --fw-gold-100:#F5EDD6;
+  /* Semantic */
+  --fw-under:#B1271F; --fw-even:#1C1C1A; --fw-over:#2C6B59;
+  --fw-info:#2F5D8A; --fw-warn:#8A5B15; --fw-error:#9E1B14;
+}

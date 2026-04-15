@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fairway & Co. — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand */
+    --fw-green-900:#0E2A24; --fw-green-800:#13382F; --fw-green-700:#1B4A3E;
+    --fw-green-600:#2C6B59; --fw-green-500:#4A8A77; --fw-green-100:#E4EEE9;
+    --fw-green-50:#F1F6F3;
+    /* Flag */
+    --fw-flag-600:#B1271F; --fw-flag-500:#D13A2F; --fw-flag-100:#FBE6E3;
+    /* Neutrals */
+    --fw-linen-50:#FAF7F1; --fw-linen-100:#F3EEE4; --fw-linen-200:#E8E1D2;
+    --fw-ink-900:#0B0B0A; --fw-ink-800:#1C1C1A; --fw-ink-600:#4A4A46;
+    --fw-ink-500:#6E6E68; --fw-ink-400:#9A9A94; --fw-ink-200:#CFCFC8;
+    /* Gold */
+    --fw-gold-600:#A8873B; --fw-gold-400:#D4B168; --fw-gold-100:#F5EDD6;
+    /* Semantic */
+    --fw-under:#B1271F; --fw-even:#1C1C1A; --fw-over:#2C6B59;
+    --fw-info:#2F5D8A; --fw-warn:#8A5B15; --fw-success:#2C6B59; --fw-error:#9E1B14;
+
+    /* Spacing */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+    --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+
+    /* Radius */
+    --r-sm:4px; --r-md:8px; --r-lg:12px; --r-xl:16px;
+
+    /* Elevation */
+    --elev-1: 0 1px 2px rgba(14,42,36,.06), 0 1px 1px rgba(14,42,36,.04);
+    --elev-2: 0 4px 12px rgba(14,42,36,.08), 0 2px 4px rgba(14,42,36,.04);
+    --elev-3: 0 12px 32px rgba(14,42,36,.10), 0 4px 8px rgba(14,42,36,.04);
+
+    /* Faces */
+    --serif: "Fraunces", "GT Sectra", "Source Serif Pro", Georgia, serif;
+    --sans: "Inter", "Söhne", -apple-system, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "GT America Mono", "SF Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    background: var(--fw-linen-50);
+    color: var(--fw-ink-800);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    font-feature-settings: "ss01","cv11","tnum";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Topographic backdrop texture */
+  .topo {
+    position: absolute; inset:0; pointer-events:none; opacity:.35;
+  }
+
+  /* Layout */
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 var(--s7); }
+  @media (max-width: 1279px){ .wrap{ padding: 0 var(--s5); } }
+  @media (max-width: 767px){ .wrap{ padding: 0 var(--s4); } }
+
+  section { padding: var(--s10) 0; position: relative; }
+  section + section { border-top: 1px solid var(--fw-linen-200); }
+
+  /* Typography */
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--fw-ink-600);
+    line-height: 1; display: inline-flex; align-items: center; gap: var(--s2);
+  }
+  .eyebrow::before {
+    content:""; display:inline-block; width: 24px; height: 2px;
+    background: var(--fw-green-800);
+  }
+  .display-2xl { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1.02; letter-spacing: -.02em; color: var(--fw-ink-900); margin: 0; }
+  .display-xl  { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1.04; letter-spacing: -.02em; color: var(--fw-ink-900); margin: 0; }
+  .display-lg  { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.08; letter-spacing: -.015em; color: var(--fw-ink-900); margin: 0; }
+  .display-md  { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.01em; color: var(--fw-ink-900); margin: 0; }
+  h1.ui, h2.ui, h3.ui { font-family: var(--sans); margin: 0; color: var(--fw-ink-900); }
+  h1.ui { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+  h2.ui { font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -.005em; }
+  h3.ui { font-size: 20px; line-height: 1.3;  font-weight: 600; }
+  .body-lg { font-size: 18px; line-height: 1.55; color: var(--fw-ink-800); }
+  .body    { font-size: 16px; line-height: 1.5; color: var(--fw-ink-800); }
+  .body-sm { font-size: 14px; line-height: 1.45; color: var(--fw-ink-600); }
+  .caption { font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: .02em; color: var(--fw-ink-500); }
+  .mono    { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .lede { max-width: 62ch; font-size: 20px; line-height: 1.55; color: var(--fw-ink-600); }
+
+  /* Rope divider */
+  .rope { height: 2px; background: var(--fw-ink-900); position: relative; margin: var(--s7) 0; }
+  .rope::before, .rope::after {
+    content:""; position: absolute; top: -1px; width: 4px; height: 4px; background: var(--fw-ink-900);
+  }
+  .rope::before { left: 0; } .rope::after { right: 0; }
+
+  /* ==== HERO ==== */
+  .hero {
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(19,56,47,.08), transparent 60%),
+      radial-gradient(800px 500px at -10% 110%, rgba(168,135,59,.08), transparent 60%),
+      var(--fw-linen-50);
+    padding: var(--s9) 0 var(--s10);
+    border-bottom: 1px solid var(--fw-linen-200);
+    position: relative; overflow: hidden;
+  }
+  .hero-top { display:flex; justify-content: space-between; align-items:center; margin-bottom: var(--s9); }
+  .hero-meta { display:flex; gap: var(--s5); color: var(--fw-ink-500); }
+  .hero-grid { display:grid; grid-template-columns: 1fr auto; gap: var(--s8); align-items: end; }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; } }
+  .wordmark {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(64px, 11vw, 140px);
+    line-height: .92; letter-spacing: -.03em; color: var(--fw-green-800); margin: 0;
+  }
+  .wordmark .amp { font-style: italic; color: var(--fw-flag-600); font-weight: 400; padding: 0 .04em; }
+  .hero-sub { display:flex; align-items:center; gap: var(--s4); margin-top: var(--s5); }
+  .hero-sub .rule { width: 48px; height: 2px; background: var(--fw-ink-900); }
+  .hero-sub .setter { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--fw-ink-800); }
+
+  /* Crest SVG block */
+  .crest-block { display:flex; flex-direction:column; align-items:center; gap: var(--s4); }
+  .crest-caption { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--fw-ink-500); }
+
+  /* Section title pattern */
+  .sec-head { display:grid; grid-template-columns: 200px 1fr; gap: var(--s7); margin-bottom: var(--s8); align-items: start; }
+  @media (max-width: 767px){ .sec-head{ grid-template-columns: 1fr; gap: var(--s4); } }
+  .sec-num { font-family: var(--mono); font-size: 14px; color: var(--fw-ink-500); letter-spacing: .05em; }
+  .sec-title { font-family: var(--serif); font-size: 44px; line-height: 1.08; letter-spacing: -.015em; margin: var(--s3) 0 0; color: var(--fw-ink-900); }
+
+  /* COLOR */
+  .swatch-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s4); }
+  .swatch {
+    border: 1px solid var(--fw-linen-200);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--fw-linen-50);
+    box-shadow: var(--elev-1);
+  }
+  .swatch .chip { height: 120px; }
+  .swatch .meta { padding: var(--s4); display:flex; flex-direction:column; gap: 2px; }
+  .swatch .name { font-family: var(--mono); font-size: 12px; color: var(--fw-ink-800); }
+  .swatch .hex  { font-family: var(--mono); font-size: 12px; color: var(--fw-ink-500); text-transform: uppercase; }
+  .swatch .use  { font-size: 12px; color: var(--fw-ink-600); margin-top: var(--s2); line-height: 1.4; }
+  .palette-group { margin-bottom: var(--s7); }
+  .palette-group h3 { margin-bottom: var(--s4); }
+
+  /* TYPE specimens */
+  .type-spec {
+    display:grid; grid-template-columns: 140px 1fr; gap: var(--s5);
+    padding: var(--s5) 0; border-top: 1px solid var(--fw-linen-200);
+    align-items: baseline;
+  }
+  .type-spec:last-child { border-bottom: 1px solid var(--fw-linen-200); }
+  .type-spec .tk { font-family: var(--mono); font-size: 12px; color: var(--fw-ink-500); }
+  .type-spec .tk em { font-style: normal; display:block; color: var(--fw-ink-800); margin-top: 2px; }
+
+  /* SPACING */
+  .spacing-row { display:flex; align-items:center; gap: var(--s5); padding: var(--s3) 0; border-bottom: 1px solid var(--fw-linen-200); }
+  .spacing-row:last-child { border-bottom: none; }
+  .spacing-row .bar { background: var(--fw-green-800); height: 16px; border-radius: 2px; }
+  .spacing-row .lbl { font-family: var(--mono); font-size: 12px; color: var(--fw-ink-800); width: 120px; }
+  .spacing-row .use { font-size: 14px; color: var(--fw-ink-600); }
+
+  /* GRID motif */
+  .grid-motif {
+    border: 1px solid var(--fw-linen-200);
+    border-radius: var(--r-lg);
+    padding: var(--s4);
+    background: var(--fw-linen-100);
+    display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--s3); height: 180px;
+  }
+  .grid-motif > div { background: rgba(19,56,47,.08); border-radius: 2px; }
+
+  /* COMPONENT showcase */
+  .row { display:grid; gap: var(--s5); }
+  .row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px){ .row.cols-2, .row.cols-3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--fw-linen-50);
+    border: 1px solid var(--fw-linen-200);
+    border-radius: var(--r-lg);
+    padding: var(--s5);
+    box-shadow: var(--elev-1);
+  }
+  .card.hero-card { padding: var(--s6); background: var(--fw-linen-100); }
+
+  /* Buttons */
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap: var(--s2);
+    height: 40px; padding: 0 var(--s5);
+    font-family: var(--sans); font-size: 14px; font-weight: 500; line-height: 20px;
+    border-radius: var(--r-md); border: none; cursor: pointer;
+    transition: background 160ms cubic-bezier(.2,0,0,1), transform 80ms ease, box-shadow 160ms ease;
+  }
+  .btn:focus-visible { outline: 2px solid var(--fw-green-600); outline-offset: 2px; }
+  .btn-primary { background: var(--fw-green-800); color: var(--fw-linen-50); box-shadow: var(--elev-1); }
+  .btn-primary:hover { background: var(--fw-green-900); }
+  .btn-secondary { background: var(--fw-linen-50); color: var(--fw-ink-900); border: 1px solid var(--fw-ink-900); }
+  .btn-secondary:hover { background: var(--fw-linen-100); }
+  .btn-ghost { background: transparent; color: var(--fw-green-800); padding: 0 var(--s4); }
+  .btn-ghost:hover { background: var(--fw-green-50); }
+  .btn-destructive { background: var(--fw-error); color: var(--fw-linen-50); box-shadow: var(--elev-1); }
+
+  /* Chips */
+  .chip {
+    display:inline-flex; align-items:center; gap: var(--s1);
+    height: 24px; padding: 0 var(--s2);
+    border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 500; letter-spacing: .02em;
+  }
+  .chip-neutral { background: var(--fw-linen-100); color: var(--fw-ink-800); border: 1px solid var(--fw-linen-200); }
+  .chip-live    { background: var(--fw-flag-100); color: var(--fw-flag-600); }
+  .chip-majors  { background: var(--fw-gold-100); color: var(--fw-gold-600); }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 9999px; background: var(--fw-flag-600);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* Inputs */
+  .field { display:flex; flex-direction:column; gap: var(--s2); }
+  .field label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--fw-ink-600); font-weight: 500;
+  }
+  .field input {
+    height: 40px; padding: 0 var(--s4);
+    background: var(--fw-linen-50);
+    border: 1px solid var(--fw-ink-400);
+    border-radius: var(--r-md);
+    color: var(--fw-ink-900); font-family: var(--sans); font-size: 16px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .field input::placeholder { color: var(--fw-ink-500); }
+  .field input:focus {
+    outline: none;
+    border-color: var(--fw-green-700);
+    box-shadow: 0 0 0 2px rgba(44,107,89,.3);
+  }
+
+  /* Leaderboard */
+  .leaderboard {
+    width: 100%; border-collapse: collapse;
+    background: var(--fw-linen-50);
+    border-top: 2px solid var(--fw-ink-900);
+    border-bottom: 2px solid var(--fw-ink-900);
+  }
+  .leaderboard th {
+    text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--fw-ink-500); padding: var(--s3) var(--s4);
+    background: var(--fw-linen-100);
+    border-bottom: 1px solid var(--fw-linen-200);
+  }
+  .leaderboard th.num { text-align: right; }
+  .leaderboard td {
+    padding: var(--s4); font-size: 16px; color: var(--fw-ink-900);
+    border-bottom: 1px solid var(--fw-linen-200);
+    vertical-align: middle;
+  }
+  .leaderboard tr:last-child td { border-bottom: none; }
+  .leaderboard tr:hover td { background: var(--fw-linen-100); }
+  .leaderboard .pos, .leaderboard .num { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .leaderboard .num { text-align: right; }
+  .leaderboard .under { color: var(--fw-under); }
+  .leaderboard .over { color: var(--fw-over); }
+  .leaderboard .even { color: var(--fw-ink-800); }
+  .leaderboard .player { font-weight: 500; color: var(--fw-ink-900); }
+  .leaderboard .country { display:block; font-size: 12px; color: var(--fw-ink-500); font-weight: 400; margin-top: 2px; letter-spacing: 0; }
+  .leaderboard .leader-row td { padding: var(--s4) var(--s4); position: relative; }
+  .leaderboard .leader-row td:first-child { border-left: 2px solid var(--fw-flag-600); }
+  .leaderboard .leader-row .num.total { font-size: 24px; }
+  .move-up::before   { content: "▲"; color: var(--fw-green-600); font-size: 10px; margin-right: 4px; }
+  .move-down::before { content: "▼"; color: var(--fw-flag-600); font-size: 10px; margin-right: 4px; }
+  .move-none::before { content: "–"; color: var(--fw-ink-400); font-size: 12px; margin-right: 4px; }
+  .cut-line td {
+    padding: var(--s2) var(--s4);
+    background: var(--fw-linen-50);
+    border-top: 1.5px dashed var(--fw-ink-400);
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fw-ink-500); font-weight: 600;
+  }
+
+  /* Scorecard */
+  .scorecard {
+    width: 100%; border-collapse: collapse;
+    border-top: 2px solid var(--fw-ink-900);
+    border-bottom: 2px solid var(--fw-ink-900);
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .scorecard th, .scorecard td {
+    border-right: 1px solid var(--fw-linen-200);
+    border-bottom: 1px solid var(--fw-linen-200);
+    text-align: center; padding: 0; height: 40px; width: 40px;
+    font-size: 14px; font-weight: 500; color: var(--fw-ink-900);
+  }
+  .scorecard th {
+    background: var(--fw-linen-100); height: 32px;
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--fw-ink-600);
+  }
+  .scorecard .label { text-align: left; padding-left: var(--s4); width: auto;
+    font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--fw-ink-800);
+    background: var(--fw-linen-100); }
+  .scorecard .yard { color: var(--fw-ink-500); }
+  .scorecard .score-cell { position: relative; font-size: 16px; }
+  .scorecard .birdie { display:inline-flex; width: 26px; height: 26px; border-radius: 9999px; border: 1.5px solid var(--fw-under); color: var(--fw-under); align-items:center; justify-content:center; }
+  .scorecard .eagle  { display:inline-flex; width: 26px; height: 26px; border-radius: 9999px; border: 1.5px solid var(--fw-under); color: var(--fw-under); align-items:center; justify-content:center; box-shadow: 0 0 0 2px var(--fw-linen-50), 0 0 0 3.5px var(--fw-under); }
+  .scorecard .bogey  { display:inline-flex; width: 26px; height: 26px; border: 1.5px solid var(--fw-over); color: var(--fw-over); align-items:center; justify-content:center; }
+  .scorecard .double { display:inline-flex; width: 26px; height: 26px; border: 1.5px solid var(--fw-over); color: var(--fw-over); align-items:center; justify-content:center; box-shadow: 0 0 0 2px var(--fw-linen-50), 0 0 0 3.5px var(--fw-over); }
+  .scorecard .tot { background: var(--fw-linen-100); font-weight: 600; }
+
+  /* Stat */
+  .stat {
+    background: var(--fw-linen-50);
+    border: 1px solid var(--fw-linen-200);
+    border-radius: var(--r-lg);
+    padding: var(--s5);
+  }
+  .stat .eyebrow { margin-bottom: var(--s4); }
+  .stat .value-row { display:flex; align-items: baseline; gap: var(--s3); }
+  .stat .value { font-family: var(--serif); font-size: 44px; line-height: 1; letter-spacing: -.015em; color: var(--fw-ink-900); }
+  .stat .value.mono { font-family: var(--mono); font-weight: 500; letter-spacing: -.02em; font-size: 40px; }
+  .stat .delta { font-family: var(--mono); font-size: 14px; color: var(--fw-under); display:inline-flex; align-items:center; gap: 4px; }
+  .stat .delta.up { color: var(--fw-under); }
+  .stat .delta.down { color: var(--fw-over); }
+  .stat .note { margin-top: var(--s3); color: var(--fw-ink-500); font-size: 12px; letter-spacing: .02em; }
+  .spark { margin-top: var(--s4); height: 40px; width: 100%; }
+
+  /* Principle list */
+  .principles { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+  @media (max-width: 900px){ .principles{ grid-template-columns: 1fr; } }
+  .principle { padding: var(--s5) 0; border-top: 2px solid var(--fw-ink-900); }
+  .principle .num { font-family: var(--mono); font-size: 12px; color: var(--fw-ink-500); }
+  .principle h3 { font-family: var(--serif); font-size: 22px; line-height: 1.2; margin: var(--s2) 0 var(--s3); color: var(--fw-ink-900); font-weight: 500; }
+  .principle p { margin: 0; color: var(--fw-ink-600); font-size: 15px; line-height: 1.55; }
+
+  /* Do/Don't */
+  .dodont { display:grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+  @media (max-width: 767px){ .dodont{ grid-template-columns: 1fr; } }
+  .dodont .col { border: 1px solid var(--fw-linen-200); border-radius: var(--r-lg); padding: var(--s5); background: var(--fw-linen-50); }
+  .dodont .col h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 var(--s4); color: var(--fw-ink-600); }
+  .dodont .do h4 { color: var(--fw-green-700); }
+  .dodont .dont h4 { color: var(--fw-flag-600); }
+  .dodont p { margin: 0 0 var(--s3); font-size: 15px; color: var(--fw-ink-800); line-height: 1.5; font-family: var(--serif); font-weight: 400; }
+  .dodont p:last-child { margin-bottom: 0; }
+
+  /* Motion */
+  .motion-grid { display:grid; grid-template-columns: repeat(5, 1fr); gap: var(--s3); }
+  @media (max-width: 900px){ .motion-grid{ grid-template-columns: repeat(2, 1fr); } }
+  .motion-cell { border: 1px solid var(--fw-linen-200); border-radius: var(--r-md); padding: var(--s4); background: var(--fw-linen-50); }
+  .motion-cell .tk { font-family: var(--mono); font-size: 12px; color: var(--fw-ink-500); }
+  .motion-cell .ms { font-family: var(--serif); font-size: 32px; line-height: 1; margin: var(--s2) 0 var(--s2); color: var(--fw-ink-900); }
+  .motion-cell .use { font-size: 12px; color: var(--fw-ink-600); }
+
+  /* Footer */
+  footer {
+    background: var(--fw-green-900);
+    color: var(--fw-linen-100);
+    padding: var(--s10) 0 var(--s7);
+    margin-top: var(--s8);
+  }
+  footer .wordmark-sm { font-family: var(--serif); font-size: 56px; letter-spacing: -.02em; color: var(--fw-linen-50); margin: 0 0 var(--s5); line-height: 1; }
+  footer .wordmark-sm .amp { color: var(--fw-gold-400); font-style: italic; }
+  footer .meta-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid rgba(255,255,255,.08); }
+  @media (max-width: 767px){ footer .meta-grid{ grid-template-columns: 1fr 1fr; } }
+  footer .meta-grid div { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  footer .meta-grid div em { display:block; font-style: normal; color: var(--fw-linen-50); font-family: var(--serif); font-size: 16px; letter-spacing: 0; text-transform: none; margin-top: var(--s2); }
+
+  /* Pull-quote */
+  .pullquote {
+    font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.15;
+    letter-spacing: -.015em; color: var(--fw-ink-900); max-width: 28ch; margin: 0;
+  }
+  .pullquote .accent { color: var(--fw-flag-600); font-style: italic; }
+
+  /* Crest ornaments */
+  .crest-row { display:flex; gap: var(--s7); align-items: center; flex-wrap: wrap; justify-content: center; }
+
+  /* Pin flag mini */
+  .pinflag { display:inline-block; width: 10px; height: 12px; position: relative; vertical-align: -2px; }
+  .pinflag::before { content:""; position: absolute; left: 0; top: 0; width: 1.5px; height: 12px; background: var(--fw-ink-800); }
+  .pinflag::after  { content:""; position: absolute; left: 1.5px; top: 0; width: 8px; height: 5px; background: var(--fw-flag-600); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <svg class="topo" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#9A9A94" stroke-width="0.75" opacity="0.35">
+      <path d="M-50 580 C 200 540, 400 620, 700 560 S 1200 480, 1500 540"/>
+      <path d="M-50 540 C 220 500, 420 580, 720 520 S 1220 440, 1500 500"/>
+      <path d="M-50 500 C 240 460, 440 540, 740 480 S 1240 400, 1500 460"/>
+      <path d="M-50 460 C 260 420, 460 500, 760 440 S 1260 360, 1500 420"/>
+      <path d="M-50 420 C 280 380, 480 460, 780 400 S 1280 320, 1500 380"/>
+      <path d="M-50 380 C 300 340, 500 420, 800 360 S 1300 280, 1500 340"/>
+      <path d="M-50 340 C 320 300, 520 380, 820 320 S 1320 240, 1500 300"/>
+    </g>
+  </svg>
+
+  <div class="wrap" style="position:relative;">
+    <div class="hero-top">
+      <span class="eyebrow">Brand Guidelines &middot; Volume I</span>
+      <div class="hero-meta caption mono">
+        <span>VER 1.0</span>
+        <span>APR 2026</span>
+        <span>LIGHT MODE</span>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="wordmark">Fairway<span class="amp">&amp;</span>Co.</h1>
+        <div class="hero-sub">
+          <span class="rule"></span>
+          <span class="setter">The House of the Game</span>
+        </div>
+        <p class="lede" style="margin-top: var(--s7); max-width: 48ch;">
+          The prestige of Augusta and the PGA TOUR, delivered with the clarity of a modern tech product.
+          Editorial where it earns attention. Utilitarian where it saves time. Never cluttered.
+        </p>
+      </div>
+
+      <div class="crest-block">
+        <!-- CREST -->
+        <svg width="180" height="220" viewBox="0 0 180 220" aria-label="Fairway &amp; Co. crest">
+          <defs>
+            <pattern id="rope" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="3" height="6" fill="#13382F"/>
+            </pattern>
+          </defs>
+          <!-- Shield path -->
+          <path d="M20 20 H160 V110 C160 160, 125 195, 90 210 C55 195, 20 160, 20 110 Z"
+                fill="#FAF7F1" stroke="#13382F" stroke-width="2"/>
+          <!-- Inner rope border -->
+          <path d="M28 28 H152 V108 C152 154, 120 186, 90 200 C60 186, 28 154, 28 108 Z"
+                fill="none" stroke="#13382F" stroke-width="1" stroke-dasharray="2 2"/>
+          <!-- Middle rule -->
+          <line x1="36" y1="128" x2="144" y2="128" stroke="#13382F" stroke-width="1"/>
+          <!-- Ampersand -->
+          <text x="90" y="108" text-anchor="middle" font-family="Fraunces, Georgia, serif"
+                font-size="78" font-style="italic" font-weight="400" fill="#B1271F">&amp;</text>
+          <!-- Eyebrow text -->
+          <text x="90" y="156" text-anchor="middle" font-family="Inter, sans-serif"
+                font-size="9" font-weight="600" letter-spacing="2" fill="#13382F">FAIRWAY &amp; CO.</text>
+          <text x="90" y="172" text-anchor="middle" font-family="Inter, sans-serif"
+                font-size="8" font-weight="500" letter-spacing="1.6" fill="#4A4A46">EST · THE HOUSE OF THE GAME</text>
+          <!-- Small pinflag -->
+          <g transform="translate(86,182)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#13382F" stroke-width="1.2"/>
+            <path d="M0 0 L8 3 L0 6 Z" fill="#B1271F"/>
+          </g>
+        </svg>
+        <span class="crest-caption">Logomark &middot; Monogram</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 01 STORY & VOICE ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">01 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Story &amp; Voice</span>
+      </div>
+      <h2 class="sec-title">We sound like the best golf broadcast<br>you have ever heard — written down.</h2>
+    </div>
+
+    <div class="row cols-2">
+      <div>
+        <p class="body-lg" style="max-width: 52ch;">
+          <span class="eyebrow" style="display:block; margin-bottom: var(--s3);">The North Star</span>
+          An ampersand wordmark in the tradition of heritage American sporting houses.
+          A house under which tours, careers, and majors can live. Authoritative, quiet, and never shouting.
+          We trust the audience to care about the details — because they do.
+        </p>
+      </div>
+      <div>
+        <p class="pullquote">
+          The moment does the work. The writing is the <span class="accent">opposite of hype.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="rope"></div>
+
+    <div class="principles">
+      <div class="principle">
+        <span class="num">PRINCIPLE 01</span>
+        <h3>Earned prestige, not inherited.</h3>
+        <p>We describe what happened. We do not tell the user it was epic. Names are spelled, capitalized, never abbreviated unless space demands.</p>
+      </div>
+      <div class="principle">
+        <span class="num">PRINCIPLE 02</span>
+        <h3>Clarity first, poetry second.</h3>
+        <p>A scorecard is never ambiguous. A recap can be. Numbers are characters — &ldquo;-7 through 12&rdquo; is a sentence.</p>
+      </div>
+      <div class="principle">
+        <span class="num">PRINCIPLE 03</span>
+        <h3>No exclamation points. Ever.</h3>
+        <p>If the moment deserves one, the writing has already failed. Confirmations are past-tense, specific: &ldquo;Round saved. 71, -1, at Pebble Beach.&rdquo;</p>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--s8);">
+      <div class="dodont">
+        <div class="col do">
+          <h4>— Do</h4>
+          <p>&ldquo;Rahm closes with a 66 to take it by two.&rdquo;</p>
+          <p>&ldquo;Saturday, the moving day.&rdquo;</p>
+          <p>&ldquo;Windy. 14 mph gusting to 22, out of the south-southwest.&rdquo;</p>
+        </div>
+        <div class="col dont">
+          <h4>— Don&rsquo;t</h4>
+          <p>&ldquo;RAHM WINS! Incredible finish!!&rdquo;</p>
+          <p>&ldquo;It&rsquo;s go time on Saturday!&rdquo;</p>
+          <p>&ldquo;Yikes, windy day!&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 02 COLOR ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">02 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Color System</span>
+      </div>
+      <h2 class="sec-title">A Tournament Green that reads as prestige without being cliché — and a Flag Red rare enough to matter.</h2>
+    </div>
+
+    <div class="palette-group">
+      <h3 class="ui" style="font-size:14px; text-transform:uppercase; letter-spacing:.14em; color:var(--fw-ink-600); margin-bottom: var(--s4);">Brand &middot; Tournament Green</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="chip" style="background:#0E2A24"></div><div class="meta"><div class="name">--fw-green-900</div><div class="hex">#0E2A24</div><div class="use">Display text on cream, deep UI surfaces.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#13382F"></div><div class="meta"><div class="name">--fw-green-800</div><div class="hex">#13382F</div><div class="use">Primary brand, headers, crest fill.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#1B4A3E"></div><div class="meta"><div class="name">--fw-green-700</div><div class="hex">#1B4A3E</div><div class="use">Hover state on primary.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#2C6B59"></div><div class="meta"><div class="name">--fw-green-600</div><div class="hex">#2C6B59</div><div class="use">Secondary buttons, links on light.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#4A8A77"></div><div class="meta"><div class="name">--fw-green-500</div><div class="hex">#4A8A77</div><div class="use">Data viz, positive deltas.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#E4EEE9"></div><div class="meta"><div class="name">--fw-green-100</div><div class="hex">#E4EEE9</div><div class="use">Subtle tinted surface.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F1F6F3"></div><div class="meta"><div class="name">--fw-green-50</div><div class="hex">#F1F6F3</div><div class="use">Tinted backgrounds.</div></div></div>
+      </div>
+    </div>
+
+    <div class="palette-group">
+      <h3 class="ui" style="font-size:14px; text-transform:uppercase; letter-spacing:.14em; color:var(--fw-ink-600); margin-bottom: var(--s4);">Flag &middot; Accent &middot; Use Sparingly</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="chip" style="background:#B1271F"></div><div class="meta"><div class="name">--fw-flag-600</div><div class="hex">#B1271F</div><div class="use">Live dot, leader indicator, pin on maps.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#D13A2F"></div><div class="meta"><div class="name">--fw-flag-500</div><div class="hex">#D13A2F</div><div class="use">Hover / press state for flag-600.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#FBE6E3"></div><div class="meta"><div class="name">--fw-flag-100</div><div class="hex">#FBE6E3</div><div class="use">Live-state backgrounds, critical alert tint.</div></div></div>
+      </div>
+      <p class="body-sm" style="margin-top: var(--s4); font-style: italic; max-width: 64ch;">
+        No surface, no button, no border is ever Flag Red unless it represents live, leader, winner, or cut-line. Treat it like the pin on the green — rare, and therefore meaningful.
+      </p>
+    </div>
+
+    <div class="palette-group">
+      <h3 class="ui" style="font-size:14px; text-transform:uppercase; letter-spacing:.14em; color:var(--fw-ink-600); margin-bottom: var(--s4);">Neutrals &middot; Paper &amp; Ink</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="chip" style="background:#FAF7F1"></div><div class="meta"><div class="name">--fw-linen-50</div><div class="hex">#FAF7F1</div><div class="use">App background. The single choice that differentiates us most.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F3EEE4"></div><div class="meta"><div class="name">--fw-linen-100</div><div class="hex">#F3EEE4</div><div class="use">Card background, subtle elevation.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#E8E1D2"></div><div class="meta"><div class="name">--fw-linen-200</div><div class="hex">#E8E1D2</div><div class="use">Dividers, scorecard grids.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#0B0B0A"></div><div class="meta"><div class="name">--fw-ink-900</div><div class="hex">#0B0B0A</div><div class="use">Display text.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#1C1C1A"></div><div class="meta"><div class="name">--fw-ink-800</div><div class="hex">#1C1C1A</div><div class="use">Body text.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#4A4A46"></div><div class="meta"><div class="name">--fw-ink-600</div><div class="hex">#4A4A46</div><div class="use">Secondary text.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#6E6E68"></div><div class="meta"><div class="name">--fw-ink-500</div><div class="hex">#6E6E68</div><div class="use">Tertiary, metadata.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#9A9A94"></div><div class="meta"><div class="name">--fw-ink-400</div><div class="hex">#9A9A94</div><div class="use">Disabled text.</div></div></div>
+      </div>
+    </div>
+
+    <div class="palette-group">
+      <h3 class="ui" style="font-size:14px; text-transform:uppercase; letter-spacing:.14em; color:var(--fw-ink-600); margin-bottom: var(--s4);">Gold &middot; Prestige &middot; Rarer Still</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="chip" style="background:#A8873B"></div><div class="meta"><div class="name">--fw-gold-600</div><div class="hex">#A8873B</div><div class="use">Majors badge, trophy icon, career milestones.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#D4B168"></div><div class="meta"><div class="name">--fw-gold-400</div><div class="hex">#D4B168</div><div class="use">Hover on gold.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F5EDD6"></div><div class="meta"><div class="name">--fw-gold-100</div><div class="hex">#F5EDD6</div><div class="use">Tinted badge backgrounds.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 03 TYPOGRAPHY ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">03 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Typography</span>
+      </div>
+      <h2 class="sec-title">Three families. A display serif for authority, a grotesque for the interface, a monospace for the numbers that matter.</h2>
+    </div>
+
+    <div class="row cols-3" style="margin-bottom: var(--s8);">
+      <div class="card">
+        <span class="eyebrow">Display &middot; Editorial</span>
+        <div style="font-family: var(--serif); font-size: 72px; line-height: .95; letter-spacing: -.02em; margin-top: var(--s4); color: var(--fw-ink-900);">Aa<span style="color: var(--fw-flag-600); font-style: italic;">&amp;</span></div>
+        <div class="body-sm mono" style="margin-top: var(--s4);">Fraunces &middot; GT Sectra</div>
+        <p class="body-sm" style="margin-top: var(--s2);">Tournament names, hero players, pull-quotes, trophy plates.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">UI &middot; Body</span>
+        <div style="font-family: var(--sans); font-size: 72px; line-height: .95; font-weight: 600; letter-spacing: -.02em; margin-top: var(--s4); color: var(--fw-ink-900);">Aa</div>
+        <div class="body-sm mono" style="margin-top: var(--s4);">Inter &middot; Söhne</div>
+        <p class="body-sm" style="margin-top: var(--s2);">Owns the interface. Every button, nav item, label, toast.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Mono &middot; Tabular</span>
+        <div style="font-family: var(--mono); font-size: 72px; line-height: .95; font-weight: 500; letter-spacing: -.02em; margin-top: var(--s4); color: var(--fw-ink-900);">-7<span style="color:var(--fw-flag-600)">1</span></div>
+        <div class="body-sm mono" style="margin-top: var(--s4);">JetBrains Mono &middot; GT America Mono</div>
+        <p class="body-sm" style="margin-top: var(--s2);">Leaderboards, scorecards, strokes gained. Never proportional figures in a scoring column.</p>
+      </div>
+    </div>
+
+    <div class="type-spec">
+      <div class="tk">display-2xl<em>72 / 1.02 / -0.02em</em></div>
+      <div class="display-2xl">Pebble Beach Pro-Am</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">display-xl<em>56 / 1.04 / -0.02em</em></div>
+      <div class="display-xl">Sunday at the Masters</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">display-lg<em>44 / 1.08 / -0.015em</em></div>
+      <div class="display-lg">Rahm closes with a 66.</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">display-md<em>32 / 1.15 / -0.01em</em></div>
+      <div class="display-md">The moving day belongs to Scheffler.</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">h1 &middot; ui<em>32 / 1.2 / 600</em></div>
+      <div><h1 class="ui">Season Overview</h1></div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">h2 &middot; ui<em>24 / 1.25 / 600</em></div>
+      <div><h2 class="ui">Strokes Gained — Approach</h2></div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">body-lg<em>18 / 1.55 / 400</em></div>
+      <div class="body-lg" style="max-width: 52ch;">A windswept Sunday at Carnoustie. The leaders turn for home with three to play, and the championship is still anybody&rsquo;s to take.</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">body<em>16 / 1.5 / 400</em></div>
+      <div class="body" style="max-width: 60ch;">Default body. Quiet, readable, designed to carry long recaps and dense feature pages without tiring the eye.</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">eyebrow<em>11 / 1 / 600 / +0.14em</em></div>
+      <div><span class="eyebrow">R3 &middot; SAT &middot; Moving Day</span></div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">tabular-lg<em>32 / mono 500 / -0.02em</em></div>
+      <div class="mono" style="font-size: 32px; font-weight: 500; letter-spacing: -.02em; color: var(--fw-under);">-14</div>
+    </div>
+    <div class="type-spec">
+      <div class="tk">tabular<em>16 / mono 500</em></div>
+      <div class="mono" style="font-size: 16px; font-weight: 500;">F &middot; 68 &middot; -3</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 04 SPACING & GRID ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">04 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Spacing &amp; Grid</span>
+      </div>
+      <h2 class="sec-title">An 8px base, with a 4px half-step for dense data. A 12-column grid, 1152px wide, 24px gutters.</h2>
+    </div>
+
+    <div class="row cols-2">
+      <div>
+        <h3 class="ui" style="margin-bottom: var(--s4);">Spacing Scale</h3>
+        <div class="spacing-row"><span class="lbl">--fw-space-1 &middot; 4</span><span class="bar" style="width:4px"></span><span class="use">icon-to-text, tabular cells</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-2 &middot; 8</span><span class="bar" style="width:8px"></span><span class="use">chip padding, tight stacks</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-3 &middot; 12</span><span class="bar" style="width:12px"></span><span class="use">form field interior</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-4 &middot; 16</span><span class="bar" style="width:16px"></span><span class="use">default gap</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-5 &middot; 24</span><span class="bar" style="width:24px"></span><span class="use">card padding, section internal</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-6 &middot; 32</span><span class="bar" style="width:32px"></span><span class="use">card-to-card</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-7 &middot; 48</span><span class="bar" style="width:48px"></span><span class="use">section spacing</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-8 &middot; 64</span><span class="bar" style="width:64px"></span><span class="use">page rhythm</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-9 &middot; 96</span><span class="bar" style="width:96px"></span><span class="use">editorial breathing room</span></div>
+        <div class="spacing-row"><span class="lbl">--fw-space-10 &middot; 128</span><span class="bar" style="width:128px"></span><span class="use">hero vertical</span></div>
+      </div>
+
+      <div>
+        <h3 class="ui" style="margin-bottom: var(--s4);">12-Column Grid</h3>
+        <div class="grid-motif">
+          <div></div><div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+        <p class="body-sm" style="margin-top: var(--s4);">Max content width <span class="mono">1152px</span>. Gutter <span class="mono">24px</span> at ≥1024, <span class="mono">16px</span> below. Page margin <span class="mono">48 / 24 / 16</span>.</p>
+
+        <h3 class="ui" style="margin: var(--s7) 0 var(--s4);">Radius Ceiling</h3>
+        <div style="display:flex; gap: var(--s4); align-items:flex-end;">
+          <div style="width:64px; height:64px; background:var(--fw-green-100); border:1px solid var(--fw-green-600); border-radius: 4px;"></div>
+          <div style="width:64px; height:64px; background:var(--fw-green-100); border:1px solid var(--fw-green-600); border-radius: 8px;"></div>
+          <div style="width:64px; height:64px; background:var(--fw-green-100); border:1px solid var(--fw-green-600); border-radius: 12px;"></div>
+          <div style="width:64px; height:64px; background:var(--fw-green-100); border:1px solid var(--fw-green-600); border-radius: 16px;"></div>
+        </div>
+        <p class="body-sm mono" style="margin-top: var(--s3);">4 &middot; 8 &middot; 12 &middot; 16 &nbsp; Nothing larger. The pillowy look is not us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 05 ICONOGRAPHY & MOTIFS ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">05 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Iconography &amp; Heritage</span>
+      </div>
+      <h2 class="sec-title">Line-first, geometric, drawn on a 24px grid with a 1.5px stroke. The motifs are the brand&rsquo;s voice.</h2>
+    </div>
+
+    <div class="row cols-3">
+      <div class="card">
+        <span class="eyebrow">The Pin Flag</span>
+        <div style="display:flex; justify-content:center; padding: var(--s7) 0;">
+          <svg width="72" height="96" viewBox="0 0 72 96" aria-hidden="true">
+            <line x1="14" y1="8" x2="14" y2="88" stroke="#0B0B0A" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 12 L56 26 L14 40 Z" fill="#B1271F"/>
+            <circle cx="14" cy="88" r="3" fill="#0B0B0A"/>
+          </svg>
+        </div>
+        <p class="body-sm">Universal glyph for live, hole, pin position. Flat triangle, 1.5px staff. Flag fills <span class="mono">--fw-flag-600</span>.</p>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">The Topographic Map</span>
+        <svg viewBox="0 0 240 160" width="100%" height="120" style="margin: var(--s5) 0;">
+          <rect width="240" height="160" fill="#F1F6F3"/>
+          <g fill="none" stroke="#9A9A94" stroke-width="0.75">
+            <path d="M0 140 C 60 120, 120 150, 240 110"/>
+            <path d="M0 120 C 60 100, 120 130, 240 90"/>
+            <path d="M0 100 C 60 80, 120 110, 240 70"/>
+            <path d="M0 80 C 60 60, 120 90, 240 50"/>
+            <path d="M0 60 C 60 40, 120 70, 240 30"/>
+          </g>
+          <ellipse cx="180" cy="70" rx="22" ry="14" fill="#E4EEE9" stroke="#2C6B59" stroke-width="0.75"/>
+          <circle cx="188" cy="72" r="2" fill="#B1271F"/>
+          <line x1="188" y1="72" x2="188" y2="60" stroke="#0B0B0A" stroke-width="1"/>
+          <path d="M188 60 L194 62 L188 64 Z" fill="#B1271F"/>
+          <ellipse cx="100" cy="120" rx="18" ry="8" fill="#F3EEE4" stroke="#9A9A94" stroke-width="0.5"/>
+        </svg>
+        <p class="body-sm">Single-weight contour lines, 0.75px. Courses are drawn, never photographic. Think yardage book.</p>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">The Gallery Rope</span>
+        <div style="padding: var(--s7) 0;">
+          <div class="rope" style="margin: 0;"></div>
+        </div>
+        <p class="body-sm">A 2px horizontal rule with 4px square caps. The section divider in editorial layouts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 06 COMPONENTS ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">06 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Components</span>
+      </div>
+      <h2 class="sec-title">Specced with obsession. One primary per view. One Flag Red per screen. One serif moment per section.</h2>
+    </div>
+
+    <!-- BUTTONS -->
+    <div style="margin-bottom: var(--s8);">
+      <span class="eyebrow" style="margin-bottom: var(--s4); display: inline-flex;">Buttons</span>
+      <div style="display:flex; flex-wrap:wrap; gap: var(--s4); align-items:center; padding: var(--s5); background: var(--fw-linen-100); border: 1px solid var(--fw-linen-200); border-radius: var(--r-lg);">
+        <button class="btn btn-primary">Start the Round</button>
+        <button class="btn btn-secondary">View Scorecard</button>
+        <button class="btn btn-ghost">Skip for now</button>
+        <button class="btn btn-destructive">Withdraw</button>
+        <button class="btn btn-primary" disabled style="opacity:.4; cursor:not-allowed;">Disabled</button>
+      </div>
+    </div>
+
+    <!-- CHIPS & INPUTS -->
+    <div class="row cols-2" style="margin-bottom: var(--s8);">
+      <div>
+        <span class="eyebrow" style="margin-bottom: var(--s4); display: inline-flex;">Chips</span>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--s2); padding: var(--s5); background: var(--fw-linen-100); border: 1px solid var(--fw-linen-200); border-radius: var(--r-lg);">
+          <span class="chip chip-neutral">R3 &middot; Sat</span>
+          <span class="chip chip-live"><span class="live-dot"></span> Live</span>
+          <span class="chip chip-majors">Major</span>
+          <span class="chip chip-neutral">Par 72</span>
+          <span class="chip chip-neutral">7,431 yds</span>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow" style="margin-bottom: var(--s4); display: inline-flex;">Inputs</span>
+        <div style="padding: var(--s5); background: var(--fw-linen-100); border: 1px solid var(--fw-linen-200); border-radius: var(--r-lg); display:grid; gap: var(--s4);">
+          <div class="field">
+            <label for="pname">Player name</label>
+            <input id="pname" type="text" placeholder="Jon Rahm" />
+          </div>
+          <div class="field">
+            <label for="tee">Tee time</label>
+            <input id="tee" type="text" placeholder="07:42 — off the 10th" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT DISPLAYS -->
+    <div style="margin-bottom: var(--s8);">
+      <span class="eyebrow" style="margin-bottom: var(--s4); display: inline-flex;">Stat Display</span>
+      <div class="row cols-3">
+        <div class="stat">
+          <span class="eyebrow">Strokes Gained &middot; Approach</span>
+          <div class="value-row">
+            <div class="value mono">+1.74</div>
+            <div class="delta up">▼ 0.22 <span style="color:var(--fw-ink-500); margin-left: 4px;">vs field</span></div>
+          </div>
+          <svg class="spark" viewBox="0 0 200 40" preserveAspectRatio="none">
+            <polyline fill="none" stroke="#2C6B59" stroke-width="1.5" points="0,30 20,28 40,22 60,24 80,18 100,14 120,16 140,10 160,8 180,6 200,4"/>
+            <circle cx="200" cy="4" r="3" fill="#2C6B59"/>
+          </svg>
+          <div class="note">Season-to-date, 18 rounds</div>
+        </div>
+        <div class="stat">
+          <span class="eyebrow">Driving Distance</span>
+          <div class="value-row">
+            <div class="value mono">314.2</div>
+            <div class="delta down">▲ 4.1 <span style="color:var(--fw-ink-500); margin-left: 4px;">yds</span></div>
+          </div>
+          <div class="note" style="margin-top: var(--s5);">Measured across measuring holes, 18 rounds</div>
+        </div>
+        <div class="stat" style="background: var(--fw-gold-100); border-color: var(--fw-gold-400);">
+          <span class="eyebrow" style="color: var(--fw-gold-600);">Career Majors</span>
+          <div class="value-row">
+            <div class="value">03</div>
+            <div class="delta" style="color: var(--fw-gold-600);">◆ ◆ ◆</div>
+          </div>
+          <div class="note" style="color: var(--fw-gold-600);">Masters &rsquo;23 &middot; US Open &rsquo;21 &middot; Open &rsquo;19</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div style="margin-bottom: var(--s8);">
+      <span class="eyebrow" style="margin-bottom: var(--s4); display: inline-flex;">Leaderboard Row</span>
+      <div style="display:flex; align-items:baseline; gap: var(--s4); margin-bottom: var(--s4);">
+        <h3 class="display-md" style="font-size: 28px;">The Masters Tournament</h3>
+        <span class="chip chip-live"><span class="live-dot"></span>Live &middot; R3</span>
+      </div>
+      <table class="leaderboard">
+        <thead>
+          <tr>
+            <th style="width: 48px;">Pos</th>
+            <th style="width: 32px;"></th>
+            <th>Player</th>
+            <th class="num" style="width: 72px;">Today</th>
+            <th class="num" style="width: 72px;">Thru</th>
+            <th class="num" style="width: 80px;">Total</th>
+            <th class="num" style="width: 64px;">R1</th>
+            <th class="num" style="width: 64px;">R2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="leader-row">
+            <td class="pos">1</td>
+            <td><span class="move-up"></span></td>
+            <td>
+              <span class="player">Scottie Scheffler</span>
+              <span class="country">USA</span>
+            </td>
+            <td class="num under">-4</td>
+            <td class="num" style="color: var(--fw-ink-600);"><span class="pinflag"></span>12</td>
+            <td class="num total under" style="font-size: 24px; font-weight: 500;">-14</td>
+            <td class="num under">66</td>
+            <td class="num under">68</td>
+          </tr>
+          <tr>
+            <td class="pos">2</td>
+            <td><span class="move-none"></span></td>
+            <td><span class="player">Jon Rahm</span><span class="country">ESP</span></td>
+            <td class="num under">-3</td>
+            <td class="num" style="color: var(--fw-ink-600);"><span class="pinflag"></span>11</td>
+            <td class="num under">-11</td>
+            <td class="num under">67</td>
+            <td class="num under">69</td>
+          </tr>
+          <tr>
+            <td class="pos">T3</td>
+            <td><span class="move-up"></span></td>
+            <td><span class="player">Ludvig Åberg</span><span class="country">SWE</span></td>
+            <td class="num under">-5</td>
+            <td class="num" style="color: var(--fw-ink-600);">F</td>
+            <td class="num under">-9</td>
+            <td class="num even">72</td>
+            <td class="num under">67</td>
+          </tr>
+          <tr>
+            <td class="pos">T3</td>
+            <td><span class="move-down"></span></td>
+            <td><span class="player">Collin Morikawa</span><span class="country">USA</span></td>
+            <td class="num even">E</td>
+            <td class="num" style="color: var(--fw-ink-600);"><span class="pinflag"></span>14</td>
+            <td class="num under">-9</td>
+            <td class="num under">68</td>
+            <td class="num under">67</td>
+          </tr>
+          <tr>
+            <td class="pos">5</td>
+            <td><span class="move-up"></span></td>
+            <td><span class="player">Viktor Hovland</span><span class="country">NOR</span></td>
+            <td class="num under">-2</td>
+            <td class="num" style="color: var(--fw-ink-600);"><span class="pinflag"></span>9</td>
+            <td class="num under">-7</td>
+            <td class="num under">69</td>
+            <td class="num under">68</td>
+          </tr>
+          <tr>
+            <td class="pos">T6</td>
+            <td><span class="move-down"></span></td>
+            <td><span class="player">Rory McIlroy</span><span class="country">NIR</span></td>
+            <td class="num over">+1</td>
+            <td class="num" style="color: var(--fw-ink-600);"><span class="pinflag"></span>13</td>
+            <td class="num under">-5</td>
+            <td class="num under">68</td>
+            <td class="num even">72</td>
+          </tr>
+          <tr class="cut-line"><td colspan="8">Cut &mdash; +3</td></tr>
+          <tr>
+            <td class="pos">T42</td>
+            <td><span class="move-down"></span></td>
+            <td><span class="player">Phil Mickelson</span><span class="country">USA</span></td>
+            <td class="num over">+2</td>
+            <td class="num" style="color: var(--fw-ink-600);">F</td>
+            <td class="num over">+4</td>
+            <td class="num over">74</td>
+            <td class="num even">72</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SCORECARD -->
+    <div>
+      <span class="eyebrow" style="margin-bottom: var(--s4); display: inline-flex;">Scorecard</span>
+      <div style="display:flex; align-items:baseline; gap: var(--s4); margin-bottom: var(--s4);">
+        <h3 class="display-md" style="font-size: 24px;">Scheffler &middot; Round 3 &middot; Augusta National</h3>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="scorecard">
+          <thead>
+            <tr>
+              <th class="label">Hole</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+              <th class="tot">Out</th>
+              <th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th>
+              <th class="tot">In</th>
+              <th class="tot">Tot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">Yards</td>
+              <td class="yard">445</td><td class="yard">575</td><td class="yard">350</td><td class="yard">240</td><td class="yard">495</td><td class="yard">180</td><td class="yard">450</td><td class="yard">570</td><td class="yard">460</td>
+              <td class="tot yard">3,765</td>
+              <td class="yard">495</td><td class="yard">520</td><td class="yard">155</td><td class="yard">510</td><td class="yard">440</td><td class="yard">550</td><td class="yard">170</td><td class="yard">440</td><td class="yard">465</td>
+              <td class="tot yard">3,745</td>
+              <td class="tot yard">7,510</td>
+            </tr>
+            <tr>
+              <td class="label">Par</td>
+              <td>4</td><td>5</td><td>4</td><td>3</td><td>4</td><td>3</td><td>4</td><td>5</td><td>4</td>
+              <td class="tot">36</td>
+              <td>4</td><td>4</td><td>3</td><td>5</td><td>4</td><td>5</td><td>3</td><td>4</td><td>4</td>
+              <td class="tot">36</td>
+              <td class="tot">72</td>
+            </tr>
+            <tr>
+              <td class="label">Scheffler</td>
+              <td class="score-cell">4</td>
+              <td class="score-cell"><span class="birdie">4</span></td>
+              <td class="score-cell">4</td>
+              <td class="score-cell"><span class="bogey">4</span></td>
+              <td class="score-cell">4</td>
+              <td class="score-cell"><span class="birdie">2</span></td>
+              <td class="score-cell">4</td>
+              <td class="score-cell"><span class="eagle">3</span></td>
+              <td class="score-cell">4</td>
+              <td class="tot">33</td>
+              <td class="score-cell"><span class="birdie">3</span></td>
+              <td class="score-cell">4</td>
+              <td class="score-cell">3</td>
+              <td class="score-cell"><span class="birdie">4</span></td>
+              <td class="score-cell">4</td>
+              <td class="score-cell"><span class="birdie">4</span></td>
+              <td class="score-cell">3</td>
+              <td class="score-cell">4</td>
+              <td class="score-cell">4</td>
+              <td class="tot">33</td>
+              <td class="tot" style="color: var(--fw-under);">66</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="body-sm" style="margin-top: var(--s4); font-style: italic;">
+        Under-par scores get a circle. Eagles double-circle. Bogeys get a square. The ancient scorecard convention. We keep it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 07 MOTION ====== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">07 / 11</span>
+        <span class="eyebrow" style="margin-top:var(--s4); display:inline-flex;">Motion</span>
+      </div>
+      <h2 class="sec-title">Motion exists to teach the user what just happened. Golf is gravity, not rubber.</h2>
+    </div>
+
+    <div class="motion-grid">
+      <div class="motion-cell"><div class="tk">--fw-dur-1</div><div class="ms">80<span style="font-size:14px;color:var(--fw-ink-500)">ms</span></div><div class="use">Hover color shift</div></div>
+      <div class="motion-cell"><div class="tk">--fw-dur-2</div><div class="ms">160<span style="font-size:14px;color:var(--fw-ink-500)">ms</span></div><div class="use">Button press, chip fade</div></div>
+      <div class="motion-cell"><div class="tk">--fw-dur-3</div><div class="ms">240<span style="font-size:14px;color:var(--fw-ink-500)">ms</span></div><div class="use">Card enter, tab switch</div></div>
+      <div class="motion-cell"><div class="tk">--fw-dur-4</div><div class="ms">400<span style="font-size:14px;color:var(--fw-ink-500)">ms</span></div><div class="use">Modal, section reveal</div></div>
+      <div class="motion-cell"><div class="tk">--fw-dur-5</div><div class="ms">600<span style="font-size:14px;color:var(--fw-ink-500)">ms</span></div><div class="use">Leaderboard re-rank</div></div>
+    </div>
+
+    <div class="rope"></div>
+
+    <div class="row cols-2">
+      <div>
+        <span class="eyebrow">Signature Motion</span>
+        <h3 class="display-md" style="font-size: 28px; margin-top: var(--s3);">Leaderboard re-rank.</h3>
+        <p class="body" style="max-width: 48ch; color: var(--fw-ink-600);">Rows translate vertically to new positions over 600ms with an editorial ease. Score text cross-fades at 240ms. Never slide horizontally. Never animate the parent to draw attention to the child.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Live dot</span>
+        <div style="margin-top: var(--s4); display:flex; align-items:center; gap: var(--s3);">
+          <span class="live-dot" style="width: 14px; height: 14px;"></span>
+          <span class="caption mono" style="color: var(--fw-ink-800);">opacity 1 → 0.4 → 1 · 2s ease-in-out</span>
+        </div>
+        <p class="body" style="max-width: 48ch; color: var(--fw-ink-600); margin-top: var(--s4);">Never a scale pulse. Too busy. The dot quietly breathes. All non-essential motion reduces to a 100ms opacity fade when <span class="mono">prefers-reduced-motion</span> is set.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 08 FOOTER ====== -->
+<footer>
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: auto 1fr; gap: var(--s7); align-items: end;">
+      <div>
+        <svg width="80" height="100" viewBox="0 0 180 220" aria-hidden="true" style="margin-bottom: var(--s5);">
+          <path d="M20 20 H160 V110 C160 160, 125 195, 90 210 C55 195, 20 160, 20 110 Z"
+                fill="none" stroke="#F5EDD6" stroke-width="2"/>
+          <text x="90" y="130" text-anchor="middle" font-family="Fraunces, Georgia, serif"
+                font-size="100" font-style="italic" font-weight="400" fill="#D4B168">&amp;</text>
+        </svg>
+      </div>
+      <div>
+        <h2 class="wordmark-sm">Fairway<span class="amp">&amp;</span>Co.</h2>
+        <p class="body-lg" style="color: rgba(250,247,241,.75); max-width: 44ch; margin: 0;">
+          The house of the game. One primary button per view. One Flag Red per screen. One serif moment per section. Never an exclamation point.
+        </p>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div>Primary<em>#13382F</em></div>
+      <div>Surface<em>#FAF7F1</em></div>
+      <div>Accent<em>#B1271F</em></div>
+      <div>Prestige<em>#A8873B</em></div>
+    </div>
+
+    <div style="margin-top: var(--s7); display:flex; justify-content:space-between; flex-wrap:wrap; gap: var(--s4); color: rgba(250,247,241,.45); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;">
+      <span>Brand Guidelines &middot; v1.0 &middot; April 2026</span>
+      <span>Fairway &amp; Co. — the house of the game</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

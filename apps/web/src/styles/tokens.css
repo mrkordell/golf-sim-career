@@ -1,0 +1,37 @@
+@theme {
+  --color-surface-0: #050E0C;
+  --color-surface-1: #0A1815;
+  --color-surface-2: #0F2320;
+  --color-surface-3: #17332D;
+
+  --color-ink-primary: #ECF6EF;
+  --color-ink-secondary: #A7C1B4;
+  --color-ink-tertiary: #6E8A7D;
+
+  --color-brand-400: #4ECB95;
+  --color-brand-500: #2FB37A;
+  --color-brand-600: #1E8B5C;
+
+  --color-gold-500: #E9C46A;
+  --color-gold-600: #C9A24A;
+
+  --color-under-par: #7ADFA8;
+  --color-over-par: #F07C7C;
+  --color-cut-line: #E9C46A;
+  --color-danger: #E05E5E;
+
+  --color-hairline: rgba(230, 245, 236, 0.08);
+  --color-signal-warn: #E9C46A;
+  --color-signal-danger: #E05E5E;
+  --color-signal-ok: #2FB37A;
+
+  --color-tour-pga: #1E5EA8;
+  --color-tour-kft: #7A8C3E;
+  --color-tour-major: #7B1E3A;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-input: 10px;
+}

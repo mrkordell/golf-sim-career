@@ -1,0 +1,23 @@
+{
+  "name": "golf-sim-tour-career",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "bun --filter @golf-sim/api dev",
+    "dev:web": "bun --filter @golf-sim/web dev",
+    "dev": "echo 'Run bun run dev:api and bun run dev:web in separate shells'",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts",
+    "check": "bun run typecheck && bun run lint",
+    "typecheck": "bun --filter '*' typecheck",
+    "lint": "bun --filter '*' lint"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.28.1",
+    "typescript": "^5.6.3"
+  }
+}

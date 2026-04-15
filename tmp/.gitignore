@@ -1,0 +1,3 @@
+# Keep the scratch directory in git, ignore local temp files.
+*
+!.gitignore

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: golf-sim-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: golf_sim
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5433:5432'
+    volumes:
+      - golf-sim-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  golf-sim-postgres-data:
